@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect Four</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#10222e;color:#f2f6f4;min-height:100vh}
+  .wrap{max-width:520px;margin:0 auto;padding:20px 16px 40px;text-align:center}
+  h1{font-size:1.9rem;margin:.1em 0 .05em}
+  .sub{color:#b9cdc6;margin:0 0 14px}
+  .names{display:flex;gap:10px;justify-content:center;margin:12px 0}
+  .names input{width:44%;padding:10px 12px;border-radius:10px;border:1px solid #33505f;background:#173140;color:#fff;font-size:1rem;text-align:center}
+  .turn{font-size:1.15rem;font-weight:700;min-height:1.5em;margin:10px 0}
+  .dot{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.08em;margin-right:.35em}
+  .red{background:#e8483f}.yellow{background:#f6c945}
+  .board{background:#1769aa;border-radius:18px;padding:12px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);touch-action:manipulation}
+  .cell{aspect-ratio:1;border-radius:50%;background:#0d2f47;border:none;padding:0;cursor:pointer;position:relative}
+  .cell.p1{background:#e8483f}
+  .cell.p2{background:#f6c945}
+  .cell.win{box-shadow:0 0 0 3px #fff,0 0 14px #fff}
+  .cols{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:0 12px;margin-bottom:6px}
+  .cols button{background:transparent;border:none;color:#9fc3da;font-size:1.1rem;cursor:pointer;padding:2px 0}
+  .score{display:flex;gap:10px;justify-content:center;margin:16px 0 6px}
+  .chip{background:#173140;border:1px solid #33505f;border-radius:12px;padding:8px 14px;min-width:110px}
+  .chip b{font-size:1.3rem;display:block}
+  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .btn{background:#0e6b5e;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer}
+  .btn.ghost{background:#173140;border:1px solid #33505f}
+  .btn.on{background:#f6c945;color:#17211c}
+  .note{color:#8fa8a0;font-size:.85rem;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Connect Four</h1>
+  <p class="sub">Pass &amp; play on one screen — tap a column to drop.</p>
+
+  <div class="names">
+    <input id="name1" value="Red" maxlength="14" aria-label="Player 1 name">
+    <input id="name2" value="Yellow" maxlength="14" aria-label="Player 2 name">
+  </div>
+
+  <div class="turn" id="turn"></div>
+
+  <div class="cols" id="colBtns"></div>
+  <div class="board" id="board"></div>
+
+  <div class="score">
+    <div class="chip"><span id="label1">Red</span><b id="score1">0</b></div>
+    <div class="chip"><span>Draws</span><b id="draws">0</b></div>
+    <div class="chip"><span id="label2">Yellow</span><b id="score2">0</b></div>
+  </div>
+
+  <div class="row">
+    <button class="btn" id="newGame">New game</button>
+    <button class="btn ghost" id="undo">Undo</button>
+    <button class="btn ghost" id="mode">vs Computer: Off</button>
+  </div>
+
+  <p class="note">Works offline once this page has loaded — perfect for the plane. Type your names in the boxes above (they stay on this device). In “vs Computer” mode, Yellow plays against the computer.</p>
+</div>
+
+<script>
+const ROWS=6, COLS=7;
+let grid, current, history, over, vsCpu=false;
+let scores={1:0,2:0,draws:0};
+
+const boardEl=document.getElementById('board');
+const turnEl=document.getElementById('turn');
+const name1=document.getElementById('name1'), name2=document.getElementById('name2');
+
+function pname(p){ return (p===1?name1.value:name2.value).trim()||('Player '+p); }
+function syncLabels(){
+  document.getElementById('label1').textContent=pname(1);
+  document.getElementById('label2').textContent=pname(2);
+  document.getElementById('score1').textContent=scores[1];
+  document.getElementById('score2').textContent=scores[2];
+  document.getElementById('draws').textContent=scores.draws;
+}
+name1.addEventListener('input',()=>{syncLabels();showTurn();});
+name2.addEventListener('input',()=>{syncLabels();showTurn();});
+
+function showTurn(){
+  if(over) return;
+  turnEl.innerHTML='<span class="dot '+(current===1?'red':'yellow')+'"></span>'+pname(current)+"'s turn";
+}
+function build(){
+  boardEl.innerHTML='';
+  for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+    const b=document.createElement('button');
+    b.className='cell'; b.dataset.r=r; b.dataset.c=c;
+    b.setAttribute('aria-label','Column '+(c+1));
+    b.addEventListener('click',()=>drop(c));
+    boardEl.appendChild(b);
+  }
+  const cb=document.getElementById('colBtns'); cb.innerHTML='';
+  for(let c=0;c<COLS;c++){
+    const b=document.createElement('button'); b.textContent='▼';
+    b.setAttribute('aria-label','Drop in column '+(c+1));
+    b.addEventListener('click',()=>drop(c)); cb.appendChild(b);
+  }
+}
+function render(win){
+  document.querySelectorAll('.cell').forEach(el=>{
+    const r=+el.dataset.r,c=+el.dataset.c,v=grid[r][c];
+    el.className='cell'+(v===1?' p1':v===2?' p2':'')+((win&&win.some(([wr,wc])=>wr===r&&wc===c))?' win':'');
+  });
+}
+function drop(c){
+  if(over) return;
+  for(let r=ROWS-1;r>=0;r--){
+    if(!grid[r][c]){
+      grid[r][c]=current; history.push([r,c,current]);
+      const w=winner(r,c);
+      if(w){ over=true; scores[current]++; render(w); turnEl.textContent='🎉 '+pname(current)+' wins!'; syncLabels(); return; }
+      if(history.length===ROWS*COLS){ over=true; scores.draws++; render(null); turnEl.textContent="It's a draw!"; syncLabels(); return; }
+      current=current===1?2:1; render(null); showTurn();
+      if(vsCpu&&current===2&&!over) setTimeout(cpuMove,450);
+      return;
+    }
+  }
+}
+function winner(r,c){
+  const v=grid[r][c];
+  for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){
+    const line=[[r,c]];
+    for(const s of [1,-1]){
+      let nr=r+dr*s,nc=c+dc*s;
+      while(nr>=0&&nr<ROWS&&nc>=0&&nc<COLS&&grid[nr][nc]===v){ line.push([nr,nc]); nr+=dr*s; nc+=dc*s; }
+    }
+    if(line.length>=4) return line;
+  }
+  return null;
+}
+function landingRow(c){ for(let r=ROWS-1;r>=0;r--) if(!grid[r][c]) return r; return -1; }
+function wouldWin(c,p){
+  const r=landingRow(c); if(r<0) return false;
+  grid[r][c]=p; const w=winner(r,c); grid[r][c]=0; return !!w;
+}
+function cpuMove(){
+  if(over) return;
+  let c=-1;
+  for(let i=0;i<COLS&&c<0;i++) if(wouldWin(i,2)) c=i;          // win if possible
+  for(let i=0;i<COLS&&c<0;i++) if(wouldWin(i,1)) c=i;          // block
+  if(c<0&&landingRow(3)>=0&&!wouldWinCenterTrap()) c=3;        // prefer center
+  if(c<0){ const open=[]; for(let i=0;i<COLS;i++) if(landingRow(i)>=0&&!givesWin(i)) open.push(i);
+           const pool=open.length?open:[0,1,2,3,4,5,6].filter(i=>landingRow(i)>=0);
+           c=pool[Math.floor(Math.random()*pool.length)]; }
+  drop(c);
+}
+function wouldWinCenterTrap(){ return false; }
+function givesWin(c){ // would this move let player 1 win directly above?
+  const r=landingRow(c); if(r<=0) return false;
+  grid[r][c]=2; const bad=wouldWin(c,1); grid[r][c]=0; return bad;
+}
+function newGame(){
+  grid=Array.from({length:ROWS},()=>Array(COLS).fill(0));
+  current=1; history=[]; over=false; render(null); showTurn();
+}
+document.getElementById('newGame').addEventListener('click',newGame);
+document.getElementById('undo').addEventListener('click',()=>{
+  if(!history.length) return;
+  const steps=(vsCpu&&history.length>=2)?2:1;
+  for(let i=0;i<steps&&history.length;i++){ const [r,c]=history.pop(); grid[r][c]=0; }
+  over=false; current=history.length%2===0?1:2;
+  if(vsCpu&&current===2) current=1;
+  render(null); showTurn();
+});
+document.getElementById('mode').addEventListener('click',e=>{
+  vsCpu=!vsCpu; e.target.textContent='vs Computer: '+(vsCpu?'On':'Off');
+  e.target.classList.toggle('on',vsCpu); newGame();
+});
+build(); syncLabels(); newGame();
+</script>
+</body>
+</html>

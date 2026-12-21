@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museo Egizio — What We'll See</title>
+<style>
+  :root{
+    --ink:#2b2118; --paper:#faf5ec; --card:#ffffff; --accent:#b4551f; --accent2:#1f5f6e;
+    --muted:#7a6a58; --line:#e7dcc8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+  .wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+  header{text-align:center;padding:18px 0 4px}
+  header .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:700}
+  h1{margin:6px 0 4px;font-size:29px;line-height:1.15}
+  header p{margin:2px 0;color:var(--muted)}
+  .back{display:inline-block;margin-top:10px;color:var(--accent2);font-weight:700;text-decoration:none;font-size:15px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:18px 0;
+    box-shadow:0 2px 8px rgba(60,40,10,.07)}
+  .card img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;background:#e9dfc9}
+  .card img.tall{aspect-ratio:3/4}
+  .card .body{padding:14px 18px 18px}
+  .num{display:inline-block;background:var(--accent);color:#fff;font-weight:800;border-radius:999px;
+    width:26px;height:26px;line-height:26px;text-align:center;font-size:14px;margin-right:8px;vertical-align:2px}
+  .card h2{margin:0 0 6px;font-size:21px;display:inline}
+  .card p{margin:8px 0 0;color:#453723}
+  .fact{background:#f7efdb;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}
+  .fact b{color:var(--accent)}
+  .hunt{background:var(--card);border:2px solid var(--accent2);border-radius:16px;padding:18px;margin:24px 0}
+  .hunt h2{margin:0 0 4px;font-size:22px}
+  .hunt p{color:var(--muted);margin:2px 0 12px}
+  .hunt label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);
+    font-size:16px;cursor:pointer}
+  .hunt input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--accent2)}
+  .score{text-align:center;font-weight:800;font-size:17px;color:var(--accent2);margin-top:12px}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+  footer a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Museo Egizio · Turin</div>
+    <h1>🦁 The Egyptian Museum Treasure Guide</h1>
+    <p>The oldest Egyptian museum in the world — founded in 1824, with more than 30,000 objects. Here are the superstars we'll meet on our tour.</p>
+    <a class="back" href="index.html">← Back to today's itinerary</a>
+  </header>
+
+  <div class="card">
+    <img src="img/kings.jpg" alt="The Gallery of Kings, a hall of giant pharaoh statues">
+    <div class="body">
+      <span class="num">1</span><h2>The Gallery of Kings</h2>
+      <p>A huge, dark hall where giant stone pharaohs sit and stand facing each other — like a 3,000-year-long staring contest. Two sphinxes (half lion, half human) guard the entrance.</p>
+      <div class="fact">👀 <b>Look for:</b> the statues are arranged the way they once stood in temples along the Nile. Kings on one side, gods on the other.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="img/ramesses.jpg" alt="Seated statue of Ramesses II" class="tall">
+    <div class="body">
+      <span class="num">2</span><h2>Ramesses II, the superstar pharaoh</h2>
+      <p>The most famous king in the museum. Ramesses ruled Egypt for <strong>66 years</strong>, built enormous temples, and had around 100 children. This statue was carved from a single block of dark stone about <strong>3,250 years ago</strong>.</p>
+      <div class="fact">🔍 <b>Detective work:</b> find his name written inside oval rings called <em>cartouches</em> — ancient Egyptian name tags — on his shoulders and down his kilt.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="img/sekhmet.jpg" alt="Statue of Sekhmet, the lioness goddess" class="tall">
+    <div class="body">
+      <span class="num">3</span><h2>Sekhmet, the lioness goddess</h2>
+      <p>A goddess with the head of a lioness: fierce in battle, but also a healer. One pharaoh was so worried about keeping her calm that he ordered about <strong>730 statues</strong> of her — two for every day of the year.</p>
+      <div class="fact">🔢 <b>Challenge:</b> the museum has a whole row of Sekhmets. How many can you count?</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="img/ellesyia.jpg" alt="The Temple of Ellesyia, rebuilt inside the museum">
+    <div class="body">
+      <span class="num">4</span><h2>A whole temple, indoors!</h2>
+      <p>The Temple of Ellesyia was carved into a cliff in Egypt about 3,500 years ago. When a new dam threatened to flood it forever, rescuers sawed it into blocks, shipped it across the sea, and rebuilt it <em>inside this museum</em>. Egypt gave it to Italy as a thank-you gift.</p>
+      <div class="fact">🚶 <b>Best part:</b> you can actually walk inside it — look at the carved pictures covering the walls.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="img/kha.jpg" alt="The golden coffin from the tomb of Kha and Merit">
+    <div class="body">
+      <span class="num">5</span><h2>The untouched tomb of Kha &amp; Merit</h2>
+      <p>Kha was the architect who built tombs for pharaohs. When explorers found <em>his</em> tomb in 1906, it was a miracle: <strong>no robber had ever broken in</strong>. Everything was still there — his tools, furniture, clothes, wine, bread and salt for the afterlife.</p>
+      <div class="fact">😄 <b>Funniest find:</b> Kha's linen underwear, stamped with his name so it wouldn't get lost in the wash. The golden coffin in the photo was made for Kha — but his wife Merit ended up using it first!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="img/bookofdead.jpg" alt="An illustrated Book of the Dead papyrus">
+    <div class="body">
+      <span class="num">6</span><h2>The Book of the Dead</h2>
+      <p>Not really a book — a giant illustrated scroll, part comic strip, part cheat sheet. It packed around 200 magic spells to help you dodge monsters and pass the tests of the afterlife.</p>
+      <div class="fact">⚖️ <b>The final exam:</b> your heart was weighed on a scale against a single feather. If your heart was heavier with bad deeds… a monster ate it. Be good!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="img/mummy.jpg" alt="A mummy with its sandals and headrests">
+    <div class="body">
+      <span class="num">7</span><h2>Real mummies (and their stuff)</h2>
+      <p>Real people, wrapped about 3,000 years ago and buried with everything they'd need: sandals, wooden headrests to sleep on, and packed lunches for eternity.</p>
+      <div class="fact">🐊 <b>Look for:</b> animal mummies! Egyptians mummified cats, dogs — even crocodiles — as presents for the gods.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="img/nefertari.jpg" alt="Scale model of Queen Nefertari's tomb">
+    <div class="body">
+      <span class="num">8</span><h2>Nefertari's tomb, in miniature</h2>
+      <p>Nefertari was Ramesses II's favourite wife, and her tomb in Egypt is so beautifully painted that people call it the “Sistine Chapel of ancient Egypt”. It's too fragile for crowds of visitors — so the museum keeps this perfect miniature, built after an Italian team from Turin discovered the tomb in 1904.</p>
+      <div class="fact">🎨 <b>Look closely:</b> every wall of the model is painted, just like the real tomb 3,000 km away.</div>
+    </div>
+  </div>
+
+  <div class="hunt">
+    <h2>🗺️ Treasure Hunt</h2>
+    <p>Tap each mission when you've done it. Can you finish all seven before the tour ends?</p>
+    <label><input type="checkbox" class="mission"> Find Ramesses II's name inside a cartouche</label>
+    <label><input type="checkbox" class="mission"> Count at least 5 Sekhmet lioness statues</label>
+    <label><input type="checkbox" class="mission"> Walk inside the Temple of Ellesyia</label>
+    <label><input type="checkbox" class="mission"> Spot Kha's name stamped on his linen</label>
+    <label><input type="checkbox" class="mission"> Find an animal mummy</label>
+    <label><input type="checkbox" class="mission"> Find the heart-weighing scene in a Book of the Dead</label>
+    <label><input type="checkbox" class="mission"> Find the world's oldest map — drawn ~3,150 years ago for a gold-mining expedition</label>
+    <div class="score" id="score">0 of 7 missions complete</div>
+  </div>
+
+  <footer>Photos: Museo Egizio and Wikimedia Commons photographers · <a href="index.html">Today's itinerary</a></footer>
+</div>
+<script>
+  var boxes=[].slice.call(document.querySelectorAll('.mission'));
+  var score=document.getElementById('score');
+  function update(){
+    var n=boxes.filter(function(b){return b.checked}).length;
+    score.textContent = n===7 ? '🏆 7 of 7 — Egypt Explorer Champion!' : n+' of 7 missions complete';
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', update); });
+</script>
+</body>
+</html>

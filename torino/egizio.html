@@ -36,6 +36,32 @@
     font-size:16px;cursor:pointer}
   .hunt input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--accent2)}
   .score{text-align:center;font-weight:800;font-size:17px;color:var(--accent2);margin-top:12px}
+  .tl-head{text-align:center;margin:30px 0 4px}
+  .tl-head h2{font-size:24px;margin:0}
+  .tl-head p{color:var(--muted);margin:4px 0 0}
+  .tl-cols{display:flex;gap:12px;margin:14px 0 2px;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+  .tl-cols span{flex:1;text-align:center;padding:6px 4px;border-radius:8px}
+  .tl-cols .eg{background:#f3e3bd;color:#8a5a12}
+  .tl-cols .wd{background:#dcebf0;color:var(--accent2)}
+  .tl{position:relative;margin-top:6px}
+  .tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--line);transform:translateX(-50%)}
+  .row{display:flex;gap:12px;align-items:stretch;margin:12px 0;position:relative}
+  .cell{flex:1;border-radius:12px;padding:10px 14px;font-size:15px}
+  .cell b{display:block;font-size:16px}
+  .cell.eg{background:#fdf6e0;border:1px solid #ecd9a0}
+  .cell.wd{background:#eef6f8;border:1px solid #c3dde5}
+  .cell.empty{background:transparent;border:none}
+  .when{flex:none;width:86px;text-align:center;align-self:center;background:var(--ink);color:#fff;
+    font-weight:800;font-size:13px;border-radius:999px;padding:6px 4px;z-index:1;line-height:1.25}
+  .when small{display:block;font-weight:600;font-size:11px;opacity:.75}
+  .wow{background:#fdeee3;border:1px dashed var(--accent);border-radius:12px;padding:12px 16px;margin:16px 0;font-size:15px}
+  @media (max-width:560px){
+    .tl:before{left:12px}
+    .row{flex-wrap:wrap;padding-left:26px}
+    .when{order:-1;margin-left:-26px}
+    .cell{flex:1 1 100%}
+    .cell.empty{display:none}
+  }
   footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
   footer a{color:var(--accent2)}
 </style>
@@ -120,6 +146,117 @@
       <div class="fact">🎨 <b>Look closely:</b> every wall of the model is painted, just like the real tomb 3,000 km away.</div>
     </div>
   </div>
+
+  <div class="tl-head">
+    <h2>⏳ The Giant Timeline</h2>
+    <p>On the left: Egypt and the treasures in this museum. On the right: what was happening in the rest of the world at the same time.</p>
+  </div>
+  <div class="tl-cols"><span class="eg">🏺 Egypt &amp; the museum</span><span class="wd">🌍 The rest of the world</span></div>
+
+  <div class="tl">
+    <div class="row">
+      <div class="cell eg"><b>🔺 The Great Pyramid is built</b>Pharaoh Khufu's pyramid at Giza — the biggest building on Earth for more than 3,800 years.</div>
+      <div class="when">~2560 BC<small>4,600 years ago</small></div>
+      <div class="cell wd"><b>🗿 Stonehenge is going up</b>In England, people are dragging giant stones into a circle. Nobody knows exactly why.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>⛏️ The Temple of Ellesyia is carved</b>Cut straight into a cliff in Nubia, far south of Egypt — the very temple you can walk inside, right here in the museum.</div>
+      <div class="when">~1500 BC</div>
+      <div class="cell wd"><b>🌋 A mega-volcano erupts</b>The island of Thera (Santorini) explodes in one of the biggest eruptions ever — some say it inspired the legend of Atlantis.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>📐 Kha the architect is at work</b>Kha builds tombs for pharaohs. His own Book of the Dead is written, and his tomb is packed with his tools, clothes and food.</div>
+      <div class="when">~1400 BC</div>
+      <div class="cell wd"><b>🏛️ Greece is still tiny city-states</b>No Parthenon, no Olympics yet — Greek cities are just getting started.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>🦁 Hundreds of Sekhmet statues</b>Pharaoh Amenhotep III orders around 730 lioness-goddess statues — two for every day of the year.</div>
+      <div class="when">~1380 BC</div>
+      <div class="cell empty"></div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>👑 Ramesses II becomes pharaoh</b>He'll rule for 66 years. His great dark-stone statue (Treasure #2) is carved around now.</div>
+      <div class="when">1279 BC<small>3,300 years ago</small></div>
+      <div class="cell wd"><b>🐴 The Trojan War era</b>Greek heroes are fighting over Troy — the story Homer will turn into the <em>Iliad</em> hundreds of years later.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>🎨 Queen Nefertari's tomb is painted</b>The most beautiful tomb in Egypt, made for Ramesses II's favourite wife.</div>
+      <div class="when">~1255 BC</div>
+      <div class="cell empty"></div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>🗺️ The world's oldest map</b>A scribe draws the Turin Papyrus Map for a gold-mining expedition — the oldest map of its kind that still exists. It's in this museum!</div>
+      <div class="when">~1150 BC</div>
+      <div class="cell empty"></div>
+    </div>
+    <div class="row">
+      <div class="cell empty"></div>
+      <div class="when">776 BC</div>
+      <div class="cell wd"><b>🏃 The first Olympic Games</b>One event only: a running race. The winner gets a wreath of olive leaves.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>📜 Books of the Dead everywhere</b>Rich Egyptians are still buried with illustrated spell-scrolls, like the one in Treasure #6.</div>
+      <div class="when">~450 BC</div>
+      <div class="cell wd"><b>🏛️ Classical Greece — the Parthenon</b>Athens builds the Parthenon. Socrates is asking annoying questions; Plato is a young man.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>🇬🇷 Greek pharaohs rule Egypt</b>After Alexander dies, his general Ptolemy becomes pharaoh. Egypt's rulers are now Greek!</div>
+      <div class="when">323 BC</div>
+      <div class="cell wd"><b>⚔️ Alexander the Great dies</b>He conquered Egypt, Greece, Persia and reached India — all by the age of 32.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>🐍 Cleopatra, the last pharaoh</b>When she dies, Egypt becomes a province of Rome. 3,000 years of pharaohs come to an end.</div>
+      <div class="when">30 BC</div>
+      <div class="cell wd"><b>🏛️ Rome is becoming an empire</b>Julius Caesar has just been assassinated (44 BC); his heir Augustus is taking over.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>🇮🇹 Egypt is Roman now</b>Egyptian grain feeds the city of Rome. The old temples slowly fall silent.</div>
+      <div class="when">Year 1<small>~2,000 years ago</small></div>
+      <div class="cell wd"><b>⭐ Jesus is born</b>In Bethlehem, in the Roman province of Judea — about 1,280 years <em>after</em> Ramesses II.</div>
+    </div>
+    <div class="row">
+      <div class="cell empty"></div>
+      <div class="when">79 AD</div>
+      <div class="cell wd"><b>🌋 Vesuvius buries Pompeii</b>A whole Roman town is frozen under ash — discovered again 1,700 years later.</div>
+    </div>
+    <div class="row">
+      <div class="cell empty"></div>
+      <div class="when">476 AD</div>
+      <div class="cell wd"><b>🏰 The Roman Empire falls (in the West)</b>Europe enters the age of castles and knights. The Egyptian statues are already ancient history — literally.</div>
+    </div>
+    <div class="row">
+      <div class="cell empty"></div>
+      <div class="when">1492</div>
+      <div class="cell wd"><b>⛵ Columbus reaches the Americas</b>Ramesses II has now been dead for more than 2,700 years.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>🔓 Hieroglyphs are cracked!</b>Using the Rosetta Stone, Champollion finally reads the ancient writing again — after 1,400 years of silence.</div>
+      <div class="when">1822</div>
+      <div class="cell wd"><b>🚂 The railway age begins</b>Steam trains are about to change the world.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>🏛️ The Museo Egizio opens in Turin</b>The treasures you've just seen start arriving — the world's first Egyptian museum.</div>
+      <div class="when">1824</div>
+      <div class="cell empty"></div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>🎨 Nefertari's tomb found (1904) · Kha's tomb found (1906)</b>Turin's own explorer, Ernesto Schiaparelli, discovers both — Kha's tomb completely untouched by robbers.</div>
+      <div class="when">1904–06</div>
+      <div class="cell wd"><b>✈️ The first aeroplane flight</b>The Wright brothers fly for 12 seconds in 1903. Cars are brand new.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>🚢 A temple sails to Italy</b>The Temple of Ellesyia is rescued from the floodwaters of the new Aswan Dam, shipped across the sea and rebuilt inside this museum.</div>
+      <div class="when">1960s</div>
+      <div class="cell wd"><b>🚀 Humans land on the Moon</b>1969 — Apollo 11. The statues in this hall watched it all, already 3,000+ years old.</div>
+    </div>
+    <div class="row">
+      <div class="cell eg"><b>👨‍👩‍👧‍👦 You visit!</b>Sofia, Sitara and Sebastian stand in front of Ramesses II — 3,300 years after he was carved.</div>
+      <div class="when">2026<small>today!</small></div>
+      <div class="cell wd"><b>📱 The age of phones &amp; rockets</b>And you're reading this on one.</div>
+    </div>
+  </div>
+
+  <div class="wow">🤯 <b>Mind-bender:</b> Cleopatra lived closer in time to the iPhone than to the building of the Great Pyramid. And Jesus was born closer in time to Ramesses II than to us!</div>
 
   <div class="hunt">
     <h2>🗺️ Treasure Hunt</h2>
